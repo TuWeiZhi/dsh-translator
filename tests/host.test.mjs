@@ -145,7 +145,7 @@ const BING_PORTAL = '<html>IG:"ABCDEF0123456789"'
 
 test('Config schema: defaults filled, invalid values rejected', () => {
   assert.equal(pluginName, 'dsh-translator')
-  assert.deepEqual([...pluginInject].sort(), ['llm', 'timer'])
+  assert.deepEqual([...pluginInject].sort(), ['llm', 'std:timer'])
   const cfg = plain(Config({}))
   // The keyless API engine is the default: a fresh install translates with
   // nothing configured at all.
