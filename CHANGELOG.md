@@ -3,6 +3,15 @@
 本文件只记录 **fork 相对上游的改动**。上游更早的历史见
 [上游仓库](https://github.com/nicearrack/dsh-translator) 的提交记录与 Releases。
 
+## 0.5.2 — 2026-12-28
+
+### 修复
+
+- **DSH 0.4 兼容**：DSH 0.4 的 timer 服务注册名为 `std:timer`，`inject` 由
+  `['llm', 'timer']` 改为 `['llm', 'std:timer']`（`src/index.js`，并重建
+  `lib/index.js`）。旧写法在 DSH 0.4 下会在 fiber 阶段永久 pending；
+  `ctx.timeout` 仍由该服务通过 mixin 提供。
+
 ## 0.5.1 — 2026-10-23
 
 发布链路改动，**包内容与 `0.5.0` 完全相同**（`lib/`、`client/`、`src/` 逐字节未变）。
